@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+    <h2>📅 Calendar</h2>
+
+    <div class="calendar">
+        <div class="cal-header">
+            <button onclick="prevMonth()">‹</button>
+            <span id="monthYear"></span>
+            <button onclick="nextMonth()">›</button>
+        </div>
+
+        <div class="cal-days">
+            <span>Sun</span><span>Mon</span><span>Tue</span>
+            <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <div class="cal-dates" id="calendarDates"></div>
+    </div>
+
+    <h3>History</h3>
+    <ul id="history"></ul>
+</aside>
+
+
+    <!-- Main -->
+    <main>
+        <header>
+            <h1>Sticky Wall</h1>
+
+            <div class="controls">
+                <input type="text" id="taskInput" placeholder="New task">
+                <select id="priority">
+                    <option value="yellow">Low</option>
+                    <option value="blue">Medium</option>
+                    <option value="pink">High</option>
+                </select>
+                <button onclick="addTask()">＋</button>
+            </div>
+        </header>
+
+        <section class="board" id="board"></section>
+    </main>
+
+</div>
+
+<script src="./src/script.js"></script>
+</body>
+</html>

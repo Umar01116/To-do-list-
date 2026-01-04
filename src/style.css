@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #e5efe2;
+    height: 100vh;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #f8f9fb;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+}
+
+.sidebar h2 {
+    margin-bottom: 15px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 8px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.sidebar li.active,
+.sidebar li:hover {
+    background: #dbeafe;
+}
+
+.calendar {
+    margin-top: 10px;
+}
+
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.cal-header button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.cal-days,
+.cal-dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0px;
+}
+
+.cal-days span {
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.cal-dates div {
+    text-align: center;
+    padding: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.cal-dates div:hover {
+    background: #e0e7ff;
+}
+
+/* 🔥 Task Highlight */
+.cal-dates .has-task {
+    background: #4f46e5;
+    color: white;
+}
+
+/* Selected Date */
+.cal-dates .active {
+    outline: 2px solid #1d16a0;
+}
+
+
+/* Main */
+main {
+    flex: 1;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.controls input,
+.controls select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.controls button {
+    padding: 8px 12px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Sticky Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+
+/* same base css as before */
+
+.card {
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 120px;
+    position: relative;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.card.yellow { background: #fff9c4; }
+.card.blue { background: #e3f2fd; }
+.card.pink { background: #fce4ec; }
+
+.card .actions {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+}
+
+.card .actions button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+}
